@@ -1,0 +1,132 @@
+# =========================
+# Swap 配置
+# =========================
+
+# 以下仅保留必填项；其他字段可选填
+[[swap]]
+# 选填入(默认 swap)
+tag = "swap"
+# 必填
+token_a = "字符串(单个)" 
+# 必填
+token_x = "字符串(单个,或者使用,分隔) or 数组字符串" 
+# 是否单跳, 选填入
+single_hop = false
+# 必填
+instruction_version = "V2" 
+# 必填
+restrict_intermediate_tokens = true 
+# Jupiter 普通 roundtrip 滑点，单位 bps；200 = 2%，选填，默认 0
+jupiter_slippage_bps = 200
+
+# 金额及精度配置, 必填
+[swap.amount_config]
+# 允许的最小输入金额, 必填
+min = 10.0
+# 允许的最大输入金额, 必填
+max = 999.0
+# 输出代币的小数位数, 必填
+output_decimals = 3
+
+
+
+# =========================
+# Jito 配置
+# =========================
+# 动态 Jito tip 配置：根据预期套利利润自适应调整小费, 选填入
+[dynamic_jito_tip]
+# 是否启用动态 Jito tip 机制, 选填入
+jito_enable = false
+# Jito tip 占预期利润的最小比例（0.50 = 50%）, 选填入
+min_ratio = 0.50
+# Jito tip 占预期利润的最大比例（0.97 = 97%，避免吃光利润）, 选填入
+max_ratio = 0.97
+# 兜底 Jito tip（单位：SOL），当动态计算失败或被禁用时使用, 选填入
+jito_tip_sol = 0.000001
+# dispatcher worker 数量, 选填入
+worker_count = 8
+# 每个 worker 队列容量, 选填入
+queue_per_worker = 2
+
+
+# =========================
+# API 配置（可选，不填会使用默认值）
+# =========================
+[api]
+# 选填入
+base_url = "http://127.0.0.1:9601" 
+# 选填入
+pool_max_idle_per_host = 16 
+# 选填入
+timeout_secs = 10 
+
+# =========================
+# OKX / Cross Aggregator
+# =========================
+[okx]
+okx_enabled = true
+okx_chain_index = 501
+okx_slippage_percent = 0.3
+okx_min_profit_lamports = 5000
+okx_min_profit_bps = 20.0
+okx_timeout_ms = 800
+okx_max_retries = 2
+cross_aggregator_enabled = true
+# quote_only | instruction_only | simulate_only | live
+cross_aggregator_mode = "live"
+# cross 模式第二腿 Jupiter/Metis 滑点，单位 bps；200 = 2%。
+cross_aggregator_slippage_bps = 200
+
+# =========================
+# 日志配置
+# =========================
+
+[logging]
+# 日志目录
+log_dir = "logs"
+# 日志文件名前缀（按天滚动）
+file_name = "app.log"
+# 日志级别（trace/info/debug/warn/error）
+level = "info"
+# 是否写入文件
+write_to_file = false
+# 是否输出到控制台
+write_to_stdout = true
+
+# =========================
+# RPC 配置
+# =========================
+
+[rpc]
+# RPC 可用性刷新间隔（秒）
+refresh_interval_secs = 60
+# RPC 请求超时（秒）
+timeout_secs = 10
+# RPC 请求的bolck刷新时间
+block_refresh_interval = 10
+
+[[rpc.endpoints]]
+# RPC 节点地址
+# 这里使用本地运行的 Solana RPC（通常是 solana-test-validator 或自建节点）
+url = "http://127.0.0.1:8899"
+
+# 权重（用于多 RPC 负载均衡 / 失败切换）
+# 数值越大，被选中使用的概率越高
+# 例如：weight = 3 表示相比 weight = 1 的节点，使用概率是 3 倍
+weight = 3
+
+[[rpc.endpoints]]
+url = "https://solana-rpc.publicnode.com"
+weight = 1
+
+[[rpc.endpoints]]
+url = "http://rpc1.fengcun.cc/rpcfengcun/"
+weight = 3
+
+[[rpc.endpoints]]
+url = "http://rpc2.fengcun.cc/rpcfengcun/"
+weight = 3
+
+[[rpc.endpoints]]
+url = "https://api.mainnet-beta.solana.com"
+weight = 1

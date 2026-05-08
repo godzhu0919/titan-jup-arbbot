@@ -1,0 +1,165 @@
+[[swap]]
+tag = "arb-usdc-wsol1"
+token_a = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+token_x = [
+  "So11111111111111111111111111111111111111112",
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+  "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+  "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+]
+single_hop = false
+instruction_version = "V1"
+restrict_intermediate_tokens = false
+# Jupiter 普通 roundtrip 滑点，单位 bps；0 = 0%。
+jupiter_slippage_bps = 0
+
+[swap.amount_config]
+# USDC 输入金额区间；XPM 历史成功样本在 200+ USDC，保留原来的宽窗口。
+min = 10.0
+max = 100.0
+output_decimals = 6
+
+[[swap]]
+tag = "arb-wsol-usdt"
+token_a = "So11111111111111111111111111111111111111112"
+token_x = [
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+  "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+]
+single_hop = false
+instruction_version = "V1"
+restrict_intermediate_tokens = false
+# Jupiter 普通 roundtrip 滑点，单位 bps；0 = 0%。
+jupiter_slippage_bps = 0
+
+[swap.amount_config]
+# WSOL 输入金额区间；参考交易约 0.581370997 WSOL。
+min = 0.2
+max = 0.4
+output_decimals = 9
+
+[[swap]]
+tag = "arb-wsol-usdc"
+token_a = "So11111111111111111111111111111111111111112"
+token_x = [
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+]
+single_hop = false
+instruction_version = "V1"
+restrict_intermediate_tokens = false
+# Jupiter 普通 roundtrip 滑点，单位 bps；0 = 0%。
+jupiter_slippage_bps = 0
+
+[swap.amount_config]
+# WSOL 输入金额区间；参考交易约 0.079485724 WSOL。
+min = 0.15
+max = 0.4
+output_decimals = 9
+
+# =========================
+# Jito 配置
+# =========================
+[dynamic_jito_tip]
+# 是否开启动态手续费
+jito_enable = true
+# 最小比例（低利润档位）
+min_ratio = 0.08
+# 最大比例（高利润档位）
+max_ratio = 0.45
+# jito 默认最低小费；0.000001 SOL = 1000 lamports。
+jito_tip_sol = 0.000001
+# dispatcher worker 数量
+worker_count = 16
+# 每个 worker 队列容量
+queue_per_worker = 3
+
+
+# =========================
+# API 配置
+# =========================
+[api]
+# API Base URL
+base_url = "http://127.0.0.1:9601"
+# 连接池最大空闲连接数（增加以支持更高并发）
+pool_max_idle_per_host = 32
+# 请求超时（秒）
+timeout_secs = 2
+
+# =========================
+# OKX / Cross Aggregator
+# =========================
+[okx]
+okx_enabled = true
+okx_chain_index = 501
+okx_slippage_percent = 0.3
+# Cross gross profit 最低 0.001 USDC；USDC 6 位精度，所以 1000 = 0.001。
+okx_min_profit_lamports = 1000
+okx_min_profit_bps = 0.0
+okx_timeout_ms = 800
+okx_max_retries = 2
+cross_aggregator_enabled = true
+# quote_only | instruction_only | simulate_only | live
+cross_aggregator_mode = "live"
+# Titan cross 默认使用内置捕获路由；如需禁用，设置 TITAN_DISABLE_BUILTIN_ROUTES=1。
+# 如配置 TITAN_WS_URL/TITAN_AUTH_BEARER，也可以使用实时 Titan 路由源。
+# 如需测试 Titan DART，手动设置 TITAN_ENABLE_DART=1；默认要求返回 SwapRouteV2。
+# 临时测试发送链路：true 时 Titan cross 即使亏损也会发 bundle。
+cross_aggregator_allow_loss_send = false
+# Cross 里 Metis/Jupiter 腿滑点，单位 bps；0 = 0%。
+cross_aggregator_slippage_bps = 0
+# Titan 腿单独滑点，避免 Titan 第一腿因 0 bps 批量 6008。
+cross_titan_slippage_bps = 50
+
+# =========================
+# 日志配置
+# =========================
+
+[logging]
+# 日志目录
+log_dir = "logs"
+# 日志文件名前缀（按天滚动）
+file_name = "app.log"
+# 日志级别（trace/info/debug/warn/error）
+level = "info"
+# 是否写入文件
+write_to_file = false
+# 是否输出到控制台
+write_to_stdout = true
+
+# =========================
+# RPC 配置
+# =========================
+
+[rpc]
+# RPC 可用性刷新间隔（秒）
+refresh_interval_secs = 20
+# RPC 请求超时（秒）
+timeout_secs = 10
+# RPC 请求的bolck刷新时间
+block_refresh_interval = 10
+
+[[rpc.endpoints]]
+# RPC 节点地址
+# 这里使用本地运行的 Solana RPC（通常是 solana-test-validator 或自建节点）
+url = "http://127.0.0.1:8899"
+
+# 权重（用于多 RPC 负载均衡 / 失败切换）
+# 数值越大，被选中使用的概率越高
+# 例如：weight = 3 表示相比 weight = 1 的节点，使用概率是 3 倍
+weight = 3
+
+[[rpc.endpoints]]
+url = "https://solana-rpc.publicnode.com"
+weight = 1
+
+[[rpc.endpoints]]
+url = "http://rpc1.fengcun.cc/rpcfengcun/"
+weight = 3
+
+[[rpc.endpoints]]
+url = "http://rpc2.fengcun.cc/rpcfengcun/"
+weight = 3
+
+[[rpc.endpoints]]
+url = "https://api.mainnet-beta.solana.com"
+weight = 1

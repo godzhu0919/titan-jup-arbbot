@@ -1,0 +1,13 @@
+/target
+**/metis-*/
+/logs
+metis-*
+Cargo.lock
+.env
+.env.*
+.DS_Store
+.codex
+.codex/
+*.zip
+shredstream-auth.json
+state.rs

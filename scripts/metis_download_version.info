@@ -1,0 +1,6 @@
+tag=v7.0.11
+asset=metis-binary-x86_64-unknown-linux-gnu.zip
+downloaded_at=2026-05-07T11:05:17Z
+outfile=/root/solana-project/okxArbBot/scripts/metis-binary-x86_64-unknown-linux-gnu.zip
+extract_dir=/root/solana-project/okxArbBot/scripts/metis-v7.0.11
+link=/root/solana-project/okxArbBot/scripts/metis-binary
