@@ -15,8 +15,8 @@ jupiter_slippage_bps = 0
 
 [swap.amount_config]
 # USDC 输入金额区间；XPM 历史成功样本在 200+ USDC，保留原来的宽窗口。
-min = 10.0
-max = 100.0
+min = 20.0
+max = 500.0
 output_decimals = 6
 
 [[swap]]

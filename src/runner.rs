@@ -672,7 +672,7 @@ fn build_cross_quote_query(
     let max_accounts = std::env::var("CROSS_JUP_MAX_ACCOUNTS")
         .ok()
         .and_then(|value| value.trim().parse::<u64>().ok())
-        .unwrap_or(48);
+        .unwrap_or(36);
     QuoteQuery {
         input_mint: input_mint.to_string(),
         output_mint: output_mint.to_string(),
